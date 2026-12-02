@@ -4,12 +4,13 @@ Una fila por riesgo. La columna «Caso de abuso» cita los issues con #n. El che
 
 | ID | Amenaza | STRIDE | Caso de abuso | Probabilidad | Impacto | Riesgo | Tratamiento |
 |:---|:---|:---|:---|:---|:---|:---|:---|
-| R-01 | | | | | | | |
-| R-02 | | | | | | | |
-| R-03 | | | | | | | |
-| R-04 | | | | | | | |
-| R-05 | | | | | | | |
-| R-06 | | | | | | | |
+| R-01 | El motor de regex recibe un correo que lo deja trabajando indefinidamente / por mucho tiempo, consumiendo el CPU. | D | #3 | 1 | 3 | 3 | Mitigar |
+| R-02 | Inyección SQL en el parámetro {book_title} en la peticón de libros. | T | #4 | 3 | 3 | 9 |  |
+| R-03 | Usuario anónimo consigue información de todos los usuarios de la aplicación sin ser registrado. | R | #5 | 2 | 2 | 4 |  |
+| R-04 | Un usuario se declara a sí mismo como administrador al crear la cuenta. | S | #6 | 2 | 3 | 6 |  |
+| R-05 | Un usuario cambia la contraseña de un usuario administrador para conseguir acceso a su cuenta. | E | #7 | 2 | 3 | 6 |  |
+| R-06 | Un usuario consigue una lista de todos los usuarios de la plataforma. | I | #8 | 2 | 2 | 4 |  |
+
 
 ## Escala
 
