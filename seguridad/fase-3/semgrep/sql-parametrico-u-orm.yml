@@ -1,0 +1,40 @@
+  rules:
+    - id: sql-parametrico-u-orm
+      languages: [python]
+      severity: ERROR
+      message: >-
+        Consulta SQL armada pegando valores al texto y pasada a text() o execute().
+        Usar ORM o parámetros ligados para cumplir el requerimiento #10 y evitar el caso de abuso #4.
+      metadata:
+        requerimiento: "#10"
+      pattern-either:
+        - pattern: text(f"...")
+        - pattern: text("..." % $X)
+        - pattern: text("...".format(...))
+        - pattern: text("..." + $X)
+        - pattern: text("..." + $X + $Y)
+        - pattern: $DB.execute(f"...", ...)
+        - pattern: $DB.execute("..." % $X, ...)
+        - pattern: $DB.execute("...".format(...), ...)
+        - pattern: $DB.execute("..." + $X, ...)
+        - pattern: $DB.execute("..." + $X + $Y, ...)
+        - patterns:
+            - pattern-either:
+                - pattern-inside: |
+                    $Q = f"..."
+                    ...
+                - pattern-inside: |
+                    $Q = "..." % $X
+                    ...
+                - pattern-inside: |
+                    $Q = "...".format(...)
+                    ...
+                - pattern-inside: |
+                    $Q = "..." + $X
+                    ...
+                - pattern-inside: |
+                    $Q = "..." + $X + $Y
+                    ...
+            - pattern-either:
+                - pattern: text($Q)
+                - pattern: $DB.execute($Q, ...)
